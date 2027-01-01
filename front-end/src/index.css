@@ -1,0 +1,310 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+/* VARS */
+:root {
+  /* Colors */
+  --bg-color: #e6e6e6;
+  --nav-color: #fd8112;
+  --main-color: #603813;
+  --white: #ffffff;
+  --black: #000000;
+  --gray: #6b7280;
+  --light-gray: #9ca3af;
+  --dark-gray: #374151;
+
+  /* Accent Colors */
+  --success: #00a63e;
+  --danger: #f44141;
+  --warning: #ff6467;
+
+  /* Typography */
+  --roboto: "Roboto", sans-serif;
+  --Lobster: "Lobster Two", cursive;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 50%;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* Main */
+html {
+  /* scroll-behavior: smooth; */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--roboto);
+}
+
+body {
+  background-color: var(--bg-color);
+  width: 100%;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container,
+.dark {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Typography Base Styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--main-color);
+}
+
+p {
+  color: var(--dark-gray);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-base);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-base);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--nav-color);
+  color: var(--white);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--main-color);
+  border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nav-color);
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--nav-color);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------
+   Global motion system – subtle, consistent interactions
+   ------------------------------------------------------- */
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 180ms var(--motion-ease);
+  --motion-base: 320ms var(--motion-ease);
+  --motion-slow: 520ms var(--motion-ease);
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soft-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Route/page content and common content surfaces */
+.page,
+.shop-page,
+.cart-page,
+.watch-list,
+.single-product,
+.home-page,
+.auth-page,
+.info-page,
+.admin-page {
+  animation: page-enter 480ms var(--motion-ease) both;
+}
+
+.page,
+.box,
+.list-item,
+.primary,
+.secondary,
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    color var(--motion-base),
+    background-color var(--motion-base),
+    border-color var(--motion-base),
+    box-shadow var(--motion-base),
+    transform var(--motion-base),
+    opacity var(--motion-base);
+}
+
+/* Interactive controls */
+button:not(:disabled):hover,
+.primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(96, 56, 19, .16);
+}
+
+button:not(:disabled):active,
+.primary:not(:disabled):active,
+.secondary:active {
+  transform: translateY(0) scale(.98);
+}
+
+.secondary:hover {
+  color: var(--white);
+  background: var(--main-color);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-fast);
+  box-shadow: 0 0 0 4px rgba(253, 129, 18, .12);
+}
+
+/* Cards and product imagery */
+.box,
+.list-item {
+  transition: transform var(--motion-base), box-shadow var(--motion-base), background-color var(--motion-base);
+}
+
+.box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+img {
+  transition: transform 500ms var(--motion-ease), filter 500ms var(--motion-ease);
+}
+
+/* Keep image zoom restrained and only on hover-capable devices. */
+@media (hover: hover) and (pointer: fine) {
+  .box:hover img,
+  .product:hover img,
+  .product-card:hover img {
+    transform: scale(1.035);
+  }
+}
+
+a:hover { color: var(--nav-color); }
+
+/* Dropdowns, dialogs and floating panels */
+.dropdown-options,
+.dropdown-menu,
+.modal,
+.popover,
+[role="dialog"] {
+  transform-origin: top center;
+  animation: pop-in 180ms var(--motion-ease) both;
+}
+
+/* Navigation feedback */
+nav a,
+header a {
+  transition: color var(--motion-fast), opacity var(--motion-fast), transform var(--motion-fast);
+}
+
+nav a:hover,
+header a:hover { transform: translateY(-1px); }
+
+/* Loading and empty states */
+.page-state { animation: soft-fade 400ms ease both; }
+
+/* Accessible motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

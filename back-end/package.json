@@ -1,0 +1,22 @@
+{
+  "name": "bellesmo-back-end",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "make-admin": "node src/make-admin.js",
+    "test": "node --test",
+    "db:setup": "node src/setup.js",
+    "db:setup:online": "node --env-file=.env.turso src/setup.js",
+    "make-admin:online": "node --env-file=.env.turso src/make-admin.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "@libsql/client": "^0.15.0"
+  }
+}
