@@ -26,7 +26,12 @@ const dist = join(import.meta.dirname, "..", "..", "front-end", "dist");
 if (existsSync(dist)) app.use(express.static(dist));
 
 app.use((error, _req, res, _next) => {
-  const status = error instanceof HttpError ? error.status : error.status || 500;
+  const status =
+    error instanceof HttpError ? error.status : error.status || 500;
   if (status === 500) console.error(error);
-  res.status(status).json({ error: status === 500 ? "Something went wrong" : error.message });
+  res
+    .status(status)
+    .json({ error: status === 500 ? "Something went wrong" : error.message });
 });
+
+export default app;

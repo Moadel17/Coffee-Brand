@@ -1,11 +1,36 @@
 {
-  "installCommand": "npm install --prefix front-end && npm install --prefix back-end",
-  "buildCommand": "npm run build --prefix front-end",
-  "outputDirectory": "front-end/dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "back-end": {
+      "root": "back-end",
+      "framework": "express",
+      "entrypoint": "src/app.js"
+    },
+    "front-end": {
+      "root": "front-end",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index"
+      "destination": {
+        "service": "back-end"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "front-end"
+      }
     }
   ]
 }
